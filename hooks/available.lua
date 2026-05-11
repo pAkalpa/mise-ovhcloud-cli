@@ -6,12 +6,7 @@ function PLUGIN:Available(ctx)
     local http = require("http")
     local json = require("json")
 
-    -- Example 1: GitHub Tags API (most common)
-    -- Replace <GITHUB_USER>/<GITHUB_REPO> with your tool's repository
-    local repo_url = "https://api.github.com/repos/<GITHUB_USER>/<GITHUB_REPO>/tags"
-
-    -- Example 2: GitHub Releases API (for tools that use GitHub releases)
-    -- local repo_url = "https://api.github.com/repos/<GITHUB_USER>/<GITHUB_REPO>/releases"
+    local repo_url = "https://api.github.com/repos/ovh/ovhcloud-cli/tags"
 
     -- mise automatically handles GitHub authentication - no manual token setup needed
     local resp, err = http.get({
@@ -33,7 +28,7 @@ function PLUGIN:Available(ctx)
         local version = tag_info.name
 
         -- Clean up version string (remove 'v' prefix if present)
-        -- version = version:gsub("^v", "")
+        version = version:gsub("^v", "")
 
         -- For releases API, you might want:
         -- local version = tag_info.tag_name:gsub("^v", "")
