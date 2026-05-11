@@ -20,7 +20,7 @@ function PLUGIN:EnvKeys(ctx)
     --[[
     return {
         {
-            key = "<TOOL>_HOME",
+            key = "ovhcloud-cli_HOME",
             value = mainPath,
         },
         {
